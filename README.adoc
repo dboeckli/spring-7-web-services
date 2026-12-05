@@ -1,5 +1,7 @@
 = Spring Boot 4 Webservices Project
 
+image:https://github.com/dboeckli/spring-7-web-services/actions/workflows/maven-build.yml/badge.svg["Maven Build",link="https://github.com/dboeckli/spring-7-web-services/actions/workflows/maven-build.yml"] image:https://img.shields.io/badge/License-MIT-yellow.svg["License: MIT",link="LICENSE"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-7-web-services&metric=alert_status["Quality Gate",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-7-web-services"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-7-web-services&metric=coverage["Coverage",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-7-web-services"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-7-web-services&metric=sqale_rating["Maintainability",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-7-web-services"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-7-web-services&metric=reliability_rating["Reliability",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-7-web-services"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-7-web-services&metric=security_rating["Security",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-7-web-services"]
+
 :spring_version: current
 :spring_boot_version: current
 :spring_ws_api: https://docs.spring.io/spring-ws/docs/current/api
@@ -423,7 +425,7 @@ Allow the kit source (Codeberg without cloning):
 
 [source,powershell]
 ----
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ----
 
 Start a new sandbox:
