@@ -72,7 +72,7 @@
     <jaxb2-maven-plugin.version>4.3.1</jaxb2-maven-plugin.version>
 
     <!-- Testing -->
-    <logcaptor.version>2.13.0</logcaptor.version>
+    <logcaptor.version>2.13.1</logcaptor.version>
 
     <!-- Sonar -->
     <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
