@@ -111,9 +111,9 @@ Three workflows in `.github/workflows/`:
 
 | Workflow | Trigger | Key detail |
 |---|---|---|
-| `maven-build.yml` | push/PR/schedule | Three jobs: `setup` → `build` (`mvn deploy`), `analyze` (`mvn verify -Dskip.start.stop.springboot=true -Dskip.docker.build=true -Dskip.docker.publish=true` + Sonar), `Trigger-Deploy` |
+| `maven-build.yml` | push/PR/schedule | Three jobs: `setup` → `build` (`./mvnw deploy`), `analyze` (`./mvnw verify -Dskip.start.stop.springboot=true -Dskip.docker.build=true -Dskip.docker.publish=true` + Sonar), `Trigger-Deploy` |
 | `deploy-and-test-cluster.yml` | `workflow_dispatch` | Deploys via Helm to Kind cluster, runs `helm test` |
-| `release.yml` | `workflow_dispatch` | `mvn release:prepare release:perform`, requires `main`/`master` + SNAPSHOT version |
+| `release.yml` | `workflow_dispatch` | `./mvnw release:prepare release:perform`, requires `main`/`master` + SNAPSHOT version |
 
 - `ci-cd` Maven profile activates via `env.GITHUB_ACTIONS=true`; the `master-branch`/`main-branch` profiles set `docker.image.tag=snapshot`, the `release` profile (`performRelease`) sets `latest`.
 - Feature branches get a computed version via `set_maven_version.sh` script in `.github/workflows/scripts/`.
