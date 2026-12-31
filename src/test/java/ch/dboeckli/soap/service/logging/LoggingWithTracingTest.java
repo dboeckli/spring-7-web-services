@@ -7,18 +7,18 @@ import ch.qos.logback.core.read.ListAppender;
 import lombok.extern.slf4j.Slf4j;
 import nl.altindag.log.LogCaptor;
 import nl.altindag.log.model.LogEvent;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.micrometer.metrics.test.autoconfigure.AutoConfigureMetrics;
-import org.springframework.boot.resttestclient.TestRestTemplate;
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
@@ -29,7 +29,6 @@ import static org.junit.jupiter.api.Assertions.*;
         properties = "logging.level.ch.dboeckli.soap.service.log.RequestLoggingFilter=DEBUG")
 @AutoConfigureMockMvc
 @AutoConfigureMetrics
-@AutoConfigureTestRestTemplate
 @Slf4j
 @ActiveProfiles("local")
 class LoggingWithTracingTest {
@@ -38,13 +37,20 @@ class LoggingWithTracingTest {
     int port;
 
     @Autowired
-    TestRestTemplate restTemplate;
+    RestClient.Builder restClientBuilder;
+
+    RestClient restClient;
+
+    @BeforeEach
+    void setUp() {
+        restClient = restClientBuilder.build();
+    }
 
     @Test
     void actuator_info_logsMessage() {
         try (LogCaptor logCaptor = LogCaptor.forClass(RequestLoggingFilter.class)) {
             String url = "http://localhost:" + port + "/actuator/info";
-            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+            ResponseEntity<String> response = restClient.get().uri(url).retrieve().toEntity(String.class);
 
             List<LogEvent> logEvents = logCaptor.getLogEvents();
 
@@ -77,7 +83,7 @@ class LoggingWithTracingTest {
         logger.addAppender(listAppender);
 
         String url = "http://localhost:" + port + "/actuator/info";
-        ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+        ResponseEntity<String> response = restClient.get().uri(url).retrieve().toEntity(String.class);
         List<ILoggingEvent> logEvents = listAppender.list;
 
         assertAll(() -> assertEquals(HttpStatus.OK, response.getStatusCode()), () -> assertNotNull(logEvents),
